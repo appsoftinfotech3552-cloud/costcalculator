@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Fabric Cost Calculator</title>
+    <link rel="icon" type="image/png" href="/logo.png" />
+    <link rel="stylesheet" href="./style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  </head>
+  <body>
+    <div class="background-blobs">
+      <div class="blob blob-1"></div>
+      <div class="blob blob-2"></div>
+      <div class="blob blob-3"></div>
+    </div>
+    
+    <main class="app-container glass-panel">
+      <header>
+        <img src="/logo.png" alt="Fabric Cost Calculator Logo" style="width: 80px; height: 80px; border-radius: 20px; margin-bottom: 1rem; box-shadow: 0 4px 15px rgba(138, 43, 226, 0.4);" />
+        <h1>Fabric Costing Calculator</h1>
+        <p>Premium accuracy for your fabric costing</p>
+      </header>
+      
+      <div class="content-grid">
+        <section class="card glass-panel-inner">
+          <h2>Warp Parameters</h2>
+          <div id="warp-container" class="item-container"></div>
+          <button id="add-warp-btn" class="btn btn-outline">+ Add Warp</button>
+        </section>
+        
+        <section class="card glass-panel-inner">
+          <h2>Weft Parameters</h2>
+          <div id="weft-container" class="item-container"></div>
+          <button id="add-weft-btn" class="btn btn-outline">+ Add Weft</button>
+        </section>
+        
+        <section class="card glass-panel-inner full-width">
+          <h2>Global Parameters</h2>
+          <div class="input-row">
+            <div class="input-group">
+              <label>Pano / Inch</label>
+              <input type="number" id="pano" placeholder="0">
+            </div>
+            <div class="input-group">
+              <label>Wastage (%)</label>
+              <input type="number" id="wastage" placeholder="0">
+            </div>
+            <div class="input-group">
+              <label>Job Charge / Pick</label>
+              <input type="number" id="jobCharge" placeholder="0">
+            </div>
+            <div class="input-group">
+              <label>Meters</label>
+              <input type="number" id="meter" placeholder="1" value="1">
+            </div>
+          </div>
+        </section>
+      </div>
+      
+      <div class="actions">
+        <button id="calculate-btn" class="btn btn-primary">Calculate Cost</button>
+        <button id="clear-btn" class="btn btn-secondary">Clear All</button>
+      </div>
+      
+      <section id="results-section" class="card glass-panel-inner result-card hidden">
+        <h2 style="margin-bottom: 2rem;">Calculation Results</h2>
+        <div class="content-grid" style="margin-bottom: 0;">
+          <div>
+            <h3 style="text-align: center; margin-bottom: 1rem; color: var(--text-muted); font-size: 1.1rem; font-weight: 500;">Per 1 Meter</h3>
+            <div class="results-grid">
+              <div class="result-item">
+                <span class="label">Yarn Cost</span>
+                <span class="value" id="res-yarn-cost-1">0.00</span>
+              </div>
+              <div class="result-item">
+                <span class="label">Job Cost</span>
+                <span class="value" id="res-job-cost-1">0.00</span>
+              </div>
+              <div class="result-item highlight">
+                <span class="label">Total Cost</span>
+                <span class="value" id="res-total-1">0.00</span>
+              </div>
+            </div>
+          </div>
+          <div>
+            <h3 id="results-n-title" style="text-align: center; margin-bottom: 1rem; color: var(--text-muted); font-size: 1.1rem; font-weight: 500;">For N Meters</h3>
+            <div class="results-grid">
+              <div class="result-item">
+                <span class="label">Yarn Cost</span>
+                <span class="value" id="res-yarn-cost-n">0.00</span>
+              </div>
+              <div class="result-item">
+                <span class="label">Job Cost</span>
+                <span class="value" id="res-job-cost-n">0.00</span>
+              </div>
+              <div class="result-item highlight">
+                <span class="label">Total Cost</span>
+                <span class="value" id="res-total-n">0.00</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <template id="warp-template">
+      <div class="item-row warp-item">
+        <div class="input-group">
+          <label>Reed</label>
+          <input type="number" class="w-read" placeholder="0">
+        </div>
+        <div class="input-group">
+          <label>Denier</label>
+          <input type="number" class="w-denier" placeholder="0">
+        </div>
+        <div class="input-group">
+          <label>Rate / Kg</label>
+          <input type="number" class="w-rate" placeholder="0">
+        </div>
+        <button class="remove-btn" title="Remove">×</button>
+      </div>
+    </template>
+
+    <template id="weft-template">
+      <div class="item-row weft-item">
+        <div class="input-group">
+          <label>Pick</label>
+          <input type="number" class="we-pick" placeholder="0">
+        </div>
+        <div class="input-group">
+          <label>Denier</label>
+          <input type="number" class="we-denier" placeholder="0">
+        </div>
+        <div class="input-group">
+          <label>Rate / Kg</label>
+          <input type="number" class="we-rate" placeholder="0">
+        </div>
+        <button class="remove-btn" title="Remove">×</button>
+      </div>
+    </template>
+
+    <script type="module" src="/main.js"></script>
+  </body>
+</html>
